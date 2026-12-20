@@ -77,20 +77,24 @@ html,body{margin:0;height:100%;overflow:hidden;background:#12301f;color:#f3ead6;
 .slide h1{font-size:44px}
 .slide h2{font-size:38px;margin-bottom:18px}
 .slide p{margin:0;font-size:19px;line-height:1.4;max-width:30em}
-.slide p.lead{font-size:28px;line-height:1.15}
-.big{font-size:100px;line-height:1;font-weight:700;letter-spacing:-2px;margin:4px 0 10}
-.unit{font-size:36px!important;margin-bottom:14px!important}
+.slide p.lead{font-size:26px;line-height:1.15}
+.big{font-size:84px;line-height:1;font-weight:700;letter-spacing:-2px;margin:4px 0 0}
+.unit{font-size:32px!important;margin-bottom:12px!important}
 .cards{display:-webkit-flex;display:flex;margin:0 -4px 14px}
 .card{-webkit-flex:1;flex:1;margin:0 4px;padding:12px 6px;border-radius:14px;background:rgba(42,20,5,.13);text-align:center}
 .card b{display:block;font-size:32px;line-height:34px}
 .card b.w{font-size:19px}
 .card span{display:block;font-size:12.5px;line-height:1.25;margin-top:5px}
 .ph{position:relative;overflow:hidden;border-radius:12px;background:rgba(0,0,0,.14)}
-.ph img{display:block;width:100%;height:100%;object-fit:cover}
-.duo{display:-webkit-flex;display:flex;height:104px}
+.ph img{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+.ph img.bg{object-fit:cover;-webkit-filter:blur(14px);filter:blur(14px);-webkit-transform:scale(1.25);transform:scale(1.25);opacity:.9}
+.ph img.fg{object-fit:contain}   /* contain = celá fotka bez ořezu; pro ořez přes celé pole změň na cover */
+.slide>*{-webkit-flex-shrink:0;flex-shrink:0}
+.slide>.duo,.slide>.trio,.slide>.gal{-webkit-flex-shrink:1;flex-shrink:1}
+.duo{display:-webkit-flex;display:flex;-webkit-flex:1 1 auto;flex:1 1 auto;min-height:110px;max-height:340px}
 .duo .ph{-webkit-flex:1;flex:1;margin-right:8px}
 .duo .ph:last-child{margin-right:0}
-.trio{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:78px 78px;grid-gap:8px;margin-top:6px}
+.trio{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;grid-gap:8px;margin-top:6px;-webkit-flex:1 1 auto;flex:1 1 auto;min-height:150px;max-height:380px}
 .trio .ph:first-child{grid-row:1 / span 2}
 .rk{margin-bottom:14px}
 .rk div{display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline;font-size:19px;margin-bottom:6px}
@@ -98,14 +102,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#12301f;color:#f3ead6;
 .rk .nm{-webkit-flex:1;flex:1}
 .bar{height:12px;border-radius:6px;background:rgba(16,48,59,.15);overflow:hidden}
 .bar i{display:block;height:100%;width:0;border-radius:6px;background:#10303b;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
-.gal{display:grid;grid-template-columns:1fr 1fr;grid-gap:14px 12px}
-.gal .ph{height:112px;margin-bottom:6px}
-.gal em{display:block;font-size:14px;line-height:1.25}
+.gal{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;grid-gap:12px;-webkit-flex:1 1 auto;flex:1 1 auto;min-height:0}
+.gal>div{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;min-height:0}
+.gal .ph{-webkit-flex:1 1 auto;flex:1 1 auto;min-height:60px;margin-bottom:6px}
+.gal em{display:block;font-size:13.5px;line-height:1.25;-webkit-flex-shrink:0;flex-shrink:0}
 .again{margin-top:28px;-webkit-align-self:flex-start;align-self:flex-start;border:2px solid #f3ead6;background:transparent;
   color:#f3ead6;font:inherit;font-size:17px;padding:12px 22px;border-radius:26px;touch-action:manipulation}
 .sign{margin-top:18px;font-style:italic}
 @media (prefers-reduced-motion:reduce){.snow{display:none}.slide.on{animation:none}.bar i{transition:none}.tw{animation:none}}
-@media (max-height:640px){.big{font-size:80px}.slide h1{font-size:36px}.slide h2{font-size:32px}.duo{height:84px}.gal .ph{height:92px}}
+@media (max-height:640px){.big{font-size:68px}.slide h1{font-size:36px}.slide h2{font-size:30px}}
 </style>
 </head>
 <body>
@@ -157,7 +162,7 @@ var DATA = {
   gallery: [
     { src: "./fotky/image 6.jpeg",  text: "Celá rodinka pohromadě :D" },
     { src: "./fotky/image 7.jpg",  text: "Well, volat do restaurace se doučím..." },
-    { src: "./fotky/image 8.jpg",  text: "Šípková ruženka ve svém peaku" },
+    { src: "./fotky/image 8.jpeg",  text: "Šípková ruženka ve svém peaku" },
     { src: "./fotky/image 9.jpg",  text: "Miška Ciderka" }
   ],
   finalTitle: "Veselé Vánoce",
@@ -240,7 +245,11 @@ var DECO = [
 /* ---------- story ---------- */
 var slides = [], cur = -1;
 var themes = ["t-green", "t-orange", "t-ice", "t-gold", "t-green"];
-function ph(src) { return '<div class="ph"><img src="' + src + '" alt="" onerror="this.style.display=\'none\'"></div>'; }
+function ph(src) {
+  var u = encodeURI(src);
+  return '<div class="ph"><img class="bg" src="' + u + '" alt="" aria-hidden="true">' +
+    '<img class="fg" src="' + u + '" alt="" onerror="this.style.display=\'none\';this.previousSibling.style.display=\'none\'"></div>';
+}
 function fmt(h) { return String(h).replace(".", ","); }
 
 function build() {
