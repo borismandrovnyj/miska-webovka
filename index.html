@@ -6,8 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#12301f">
 <meta name="format-detection" content="telephone=no">
-<link rel="icon" type="image/png" href="./fotky/favicon.png">
-<title>Veselé Vánoce Míšo</title>
+<title>Veselé Vánoce</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#12301f;color:#f3ead6;
@@ -44,9 +43,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#12301f;color:#f3ead6;
 .opening .glow{transition:transform 1s ease-out,opacity 1s;transform:scale(30);opacity:1}
 .gift-title{font-size:30px;margin:0 0 6px;text-align:center}
 .gift-sub{margin:0 0 28px;color:#c9c2ad;font-size:16px;text-align:center}
-.track{position:relative;width:min(300px,82%);height:60px;border-radius:30px;background:rgba(243,234,214,.12);border:1px solid rgba(217,180,90,.5);overflow:hidden}
+.track{position:relative;-webkit-align-self:center;align-self:center;margin:0 auto;width:300px;max-width:82%;height:60px;border-radius:30px;background:rgba(243,234,214,.12);border:1px solid rgba(217,180,90,.5);overflow:hidden}
 .track span{position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
-  -webkit-justify-content:center;justify-content:center;padding-left:48px;font-size:16px;color:#e9dfc2}
+  -webkit-justify-content:center;justify-content:center;padding:0 60px;text-align:center;font-size:16px;color:#e9dfc2}
 .fill{position:absolute;top:4px;left:4px;bottom:4px;width:50px;border-radius:25px;background:rgba(217,180,90,.4)}
 .handle{position:absolute;top:4px;left:4px;width:50px;height:50px;border-radius:50%;border:0;background:#d9b45a;color:#12301f;
   font-size:30px;line-height:50px;padding:0;touch-action:none;cursor:grab}
@@ -161,13 +160,13 @@ var DATA = {
   topPhotos: ["./fotky/image 3.jpg", "./fotky/image 4.jpg", "./fotky/image 5.jpg"],        // první je větší
   galleryTitle: "Z naší galerie",
   gallery: [
-    { src: "./fotky/image 6.jpeg",  text: "Skoro celá rodinka pohromadě :D" },
+    { src: "./fotky/image 6.jpeg",  text: "Celá rodinka pohromadě :D" },
     { src: "./fotky/image 7.jpg",  text: "Well, volat do restaurace se doučím..." },
     { src: "./fotky/image 8.jpeg",  text: "Šípková ruženka ve svém peaku" },
     { src: "./fotky/image 9.jpg",  text: "Miška Ciderka" }
   ],
   finalTitle: "Veselé Vánoce",
-  finalText: "Děkuju za všechny spolu strávené hodiny a.... Merry Rizmas"
+  finalText: "Děkuju za všechny spolu strávené hodiny, Merry Rizmas"
 };
 /* ============================================================ */
 
@@ -267,7 +266,7 @@ function build() {
   }
   for (i = 0; i < D.gallery.length; i++) gal += '<div>' + ph(D.gallery[i].src) + '<em>' + D.gallery[i].text + '</em></div>';
   var html = [
-    '<h1 class="serif">' + D.to + ',<br>tohle byl náš rok.</h1><p>Přejeď prstem a mrkni na pár čísel.</p>',
+    '<h1 class="serif">' + D.to + ',<br>tohle byl kousek našeho rok.</h1><p>Přejeď prstem a mrkni na pár čísel.</p>',
     '<p class="lead serif">Dohromady jsme spolu strávili</p><div class="big serif" id="num">0</div><h2 class="serif unit">hodin</h2>' +
       '<div class="cards">' + cards + '</div><div class="duo">' + ph(D.hoursPhotos[0]) + ph(D.hoursPhotos[1]) + '</div>',
     '<h2 class="serif">Nejvíc času bylo stráveno:</h2>' + rows +
