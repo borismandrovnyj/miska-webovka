@@ -6,7 +6,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#12301f">
 <meta name="format-detection" content="telephone=no">
-<title>Veselé Vánoce</title>
+<link rel="icon" type="image/png" href="./fotky/favicon.png">
+<title>Veselé Vánoce Míšo</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#12301f;color:#f3ead6;
@@ -46,7 +47,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#12301f;color:#f3ead6;
 .track{position:relative;width:min(300px,82%);height:60px;border-radius:30px;background:rgba(243,234,214,.12);border:1px solid rgba(217,180,90,.5);overflow:hidden}
 .track span{position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
   -webkit-justify-content:center;justify-content:center;padding-left:48px;font-size:16px;color:#e9dfc2}
-.fill{position:absolute;top:0;left:0;bottom:0;width:0;background:rgba(217,180,90,.35)}
+.fill{position:absolute;top:4px;left:4px;bottom:4px;width:50px;border-radius:25px;background:rgba(217,180,90,.4)}
 .handle{position:absolute;top:4px;left:4px;width:50px;height:50px;border-radius:50%;border:0;background:#d9b45a;color:#12301f;
   font-size:30px;line-height:50px;padding:0;touch-action:none;cursor:grab}
 .handle.wiggle{animation:wig .5s}
@@ -160,13 +161,13 @@ var DATA = {
   topPhotos: ["./fotky/image 3.jpg", "./fotky/image 4.jpg", "./fotky/image 5.jpg"],        // první je větší
   galleryTitle: "Z naší galerie",
   gallery: [
-    { src: "./fotky/image 6.jpeg",  text: "Celá rodinka pohromadě :D" },
+    { src: "./fotky/image 6.jpeg",  text: "Skoro celá rodinka pohromadě :D" },
     { src: "./fotky/image 7.jpg",  text: "Well, volat do restaurace se doučím..." },
     { src: "./fotky/image 8.jpeg",  text: "Šípková ruženka ve svém peaku" },
     { src: "./fotky/image 9.jpg",  text: "Miška Ciderka" }
   ],
   finalTitle: "Veselé Vánoce",
-  finalText: "Děkuju za všechny hodiny, které se nedají spočítat. Příští rok jich bude víc."
+  finalText: "Děkuju za všechny spolu strávené hodiny a.... Merry Rizmas"
 };
 /* ============================================================ */
 
@@ -189,7 +190,7 @@ var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: re
 /* ---------- posuvník ---------- */
 var track = $("track"), handle = $("handle"), fill = $("fill");
 var dragging = false, startX = 0, x = 0, max = 0, moved = 0, opened = false;
-function setX(v) { x = v; handle.style.webkitTransform = handle.style.transform = "translateX(" + v + "px)"; fill.style.width = (v + 54) + "px"; }
+function setX(v) { x = v; handle.style.webkitTransform = handle.style.transform = "translateX(" + v + "px)"; fill.style.width = (v + 50) + "px"; }
 function reset() { handle.style.transition = fill.style.transition = "all .25s"; setX(0); }
 function openGift() {
   if (opened) return; opened = true;
